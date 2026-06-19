@@ -22,6 +22,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'apellidos',
+        'telefono',
+        'fecha_nacimiento',
+        'codigo_postal'
     ];
 
     /**
@@ -45,5 +49,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Funciones para relacionar las tablas de favoritos y solicitudes con el usuario
+    public function favoritos() {
+        return $this->belongsToMany(Animal::class, 'favoritos');
+    }
+
+    public function solicitudes() {
+        return $this->hasMany(Solicitud::class);
     }
 }

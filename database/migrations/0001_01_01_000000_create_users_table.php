@@ -13,12 +13,27 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+
+            // Estos son los campos generados por defecto al usar laravel
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            // Estos son los campos que yo he añadido
+            $table->string('apellidos');
+            $table->date('fecha_nacimiento')->nullable();
+
+            $table->enum('tipo_usuario', [
+                'usuario',
+                'admin'
+            ])->default('usuario');
+
+            $table->string('telefono', 20)->nullable()->unique();
+            $table->string('codigo_postal', 10)->nullable();
             $table->string('password');
+            $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();
+
+            
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
